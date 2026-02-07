@@ -1,0 +1,22 @@
+---
+# Default variables for ROLE_NAME role
+# All variables should use ROLE_NAME_ prefix to follow ansible-lint best practices
+
+# Example variables (replace with actual role variables)
+ROLE_NAME_enabled: true
+ROLE_NAME_config_file: /etc/ROLE_NAME/config.yml
+ROLE_NAME_service_name: ROLE_NAME
+ROLE_NAME_port: 8080
+
+# Package management
+ROLE_NAME_package_name: ROLE_NAME
+ROLE_NAME_package_state: present
+
+# User/Group configuration
+ROLE_NAME_user: ROLE_NAME
+ROLE_NAME_group: ROLE_NAME
+
+# Directory paths
+ROLE_NAME_config_dir: /etc/ROLE_NAME
+ROLE_NAME_data_dir: /var/lib/ROLE_NAME
+ROLE_NAME_log_dir: /var/log/ROLE_NAME

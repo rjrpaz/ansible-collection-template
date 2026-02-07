@@ -1,0 +1,14 @@
+---
+# Handlers for ROLE_NAME role
+
+- name: restart ROLE_NAME
+  ansible.builtin.service:
+    name: "{{ ROLE_NAME_service_name }}"
+    state: restarted
+  become: true
+
+- name: reload ROLE_NAME
+  ansible.builtin.service:
+    name: "{{ ROLE_NAME_service_name }}"
+    state: reloaded
+  become: true

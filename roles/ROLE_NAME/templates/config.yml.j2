@@ -1,0 +1,21 @@
+# {{ ansible_managed }}
+# ROLE_NAME Configuration File
+
+# Service configuration
+service:
+  name: {{ ROLE_NAME_service_name }}
+  port: {{ ROLE_NAME_port }}
+  enabled: {{ ROLE_NAME_enabled | bool | lower }}
+
+# Directories
+directories:
+  config: {{ ROLE_NAME_config_dir }}
+  data: {{ ROLE_NAME_data_dir }}
+  logs: {{ ROLE_NAME_log_dir }}
+
+# User configuration
+user:
+  name: {{ ROLE_NAME_user }}
+  group: {{ ROLE_NAME_group }}
+
+# Generated on {{ ansible_date_time.iso8601 }} by Ansible

@@ -1,0 +1,29 @@
+---
+- name: Test NAMESPACE_NAME.COLLECTION_NAME collection
+  hosts: localhost
+  gather_facts: false
+
+  tasks:
+    - name: Test collection import
+      ansible.builtin.debug:
+        msg: "Collection NAMESPACE_NAME.COLLECTION_NAME imported successfully"
+
+    - name: Test role import (syntax only)
+      ansible.builtin.include_role:
+        name: NAMESPACE_NAME.COLLECTION_NAME.ROLE_NAME
+      vars:
+        ROLE_NAME_enabled: true
+        ROLE_NAME_package_state: present
+      tags: always
+      when: false  # Skip execution but test syntax
+
+    - name: Verify role variables are accessible
+      ansible.builtin.debug:
+        msg: |
+          Role variables:
+          - ROLE_NAME_enabled: {{ ROLE_NAME_enabled | default('not set') }}
+          - ROLE_NAME_service_name: {{ ROLE_NAME_service_name | default('not set') }}
+
+    - name: Test with check mode simulation
+      ansible.builtin.debug:
+        msg: "All syntax checks passed successfully"

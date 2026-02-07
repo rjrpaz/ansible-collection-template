@@ -1,0 +1,58 @@
+---
+# Main tasks file for ROLE_NAME role
+# All variables and registers should use ROLE_NAME_ prefix to follow ansible-lint best practices
+
+- name: Set default supported value
+  ansible.builtin.set_fact:
+    ROLE_NAME_supported: false
+
+- name: Check if OS is supported
+  ansible.builtin.set_fact:
+    ROLE_NAME_supported: true
+  when:
+    - ansible_os_family == "RedHat" or ansible_os_family == "Debian"
+
+- name: Run ROLE_NAME tasks
+  when: ROLE_NAME_supported
+  block:
+    - name: Install ROLE_NAME package
+      ansible.builtin.package:
+        name: "{{ ROLE_NAME_package_name }}"
+        state: "{{ ROLE_NAME_package_state }}"
+      register: ROLE_NAME_install_result
+      become: true
+
+    - name: Create ROLE_NAME directories
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: "{{ ROLE_NAME_user }}"
+        group: "{{ ROLE_NAME_group }}"
+        mode: '0755'
+      loop:
+        - "{{ ROLE_NAME_config_dir }}"
+        - "{{ ROLE_NAME_data_dir }}"
+        - "{{ ROLE_NAME_log_dir }}"
+      become: true
+
+    - name: Template ROLE_NAME configuration
+      ansible.builtin.template:
+        src: config.yml.j2
+        dest: "{{ ROLE_NAME_config_file }}"
+        owner: "{{ ROLE_NAME_user }}"
+        group: "{{ ROLE_NAME_group }}"
+        mode: '0644'
+      notify: restart ROLE_NAME
+      become: true
+
+    - name: Start and enable ROLE_NAME service
+      ansible.builtin.service:
+        name: "{{ ROLE_NAME_service_name }}"
+        state: started
+        enabled: true
+      become: true
+
+- name: Display unsupported OS message
+  ansible.builtin.debug:
+    msg: "OS {{ ansible_os_family }} is not supported by this role"
+  when: not ROLE_NAME_supported

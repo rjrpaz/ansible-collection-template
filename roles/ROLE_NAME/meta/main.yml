@@ -1,0 +1,32 @@
+---
+galaxy_info:
+  author: AUTHOR_NAME
+  description: ROLE_DESCRIPTION
+  company: COMPANY_NAME
+  role_name: ROLE_NAME
+  namespace: NAMESPACE_NAME
+
+  license: MIT
+
+  min_ansible_version: "2.15"
+
+  platforms:
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+    - name: Ubuntu
+      versions:
+        - "20.04"
+        - "22.04"
+    - name: Debian
+      versions:
+        - "11"
+        - "12"
+
+  galaxy_tags:
+    - automation
+    - system
+    # Add relevant tags for your role
+
+dependencies: []
