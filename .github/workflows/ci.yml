@@ -70,7 +70,7 @@ jobs:
       - lint
       - test
     runs-on: 'ubuntu-latest'
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.repository != 'rjrpaz/ansible-collection-template'
     steps:
       - name: 'Checkout code'
         uses: 'actions/checkout@v4'
