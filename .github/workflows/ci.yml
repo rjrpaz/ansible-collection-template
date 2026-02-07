@@ -10,6 +10,7 @@ jobs:
   lint:
     name: 'Run ansible-lint'
     runs-on: 'ubuntu-latest'
+    if: github.repository != 'rjrpaz/ansible-collection-template'
     steps:
       - name: checkout
         uses: actions/checkout@v4
