@@ -1,0 +1,22 @@
+---
+name: 'Lint Only'
+
+on: # yamllint disable-line rule:truthy
+  workflow_call: {}
+  workflow_dispatch: {}
+
+jobs:
+  lint:
+    name: 'Run ansible-lint'
+    runs-on: 'ubuntu-latest'
+    steps:
+      - name: 'Checkout code'
+        uses: actions/checkout@v4
+
+      - name: 'Run ansible-lint'
+        uses: ansible/ansible-lint@main
+        with:
+          args: ""
+          setup_python: "true"
+          working_directory: ""
+          requirements_file: ""
